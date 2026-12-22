@@ -103,6 +103,17 @@ pipeline {
             }
         }
 
+stage('Approve Terraform Apply') {
+    steps {
+        timeout(time: 15, unit: 'MINUTES') {
+            input(
+                message: 'Do you approve creating the AWS infrastructure?',
+                ok: 'Approve and Deploy'
+            )
+        }
+    }
+}
+
         stage('Terraform Apply') {
             steps {
                 withCredentials([
